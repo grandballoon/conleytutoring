@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Conley Tutoring — Coding & Game Development for Kids of Any Age</title>
-  <meta name="description" content="One-on-one tutoring in coding, math, and game development using Lua and Turtle Graphics. Building confidence, grades, and executive functioning, online over Zoom." />
+  <meta name="description" content="One-on-one tutoring in coding, math, and game development using Lua and Turtle Graphics. Building confidence, grades, and executive functioning, in person in NYC and online over Zoom." />
   <meta name="color-scheme" content="light" />
 
   <!-- Icons: the header brand mark, knocked out white on brand green.
@@ -16,7 +16,7 @@
 
   <!-- Open Graph -->
   <meta property="og:title" content="Conley Tutoring — Coding & Game Development for Kids" />
-  <meta property="og:description" content="Learn programming and math from the ground up with Lua and Turtle Graphics. Patient, individualized tutoring online over Zoom." />
+  <meta property="og:description" content="Learn programming and math from the ground up with Lua and Turtle Graphics. Patient, individualized tutoring, in person in NYC and online over Zoom." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://conleytutoring.com/" />
   <meta property="og:site_name" content="Conley Tutoring" />
@@ -26,14 +26,14 @@
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Conley Tutoring — coding and game development tutoring for kids of any age. Online over Zoom. Photo of tutor Luke Conley." />
+  <meta property="og:image:alt" content="Conley Tutoring — coding and game development tutoring for kids of any age. In person in NYC and over Zoom. Photo of tutor Luke Conley." />
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Conley Tutoring — Coding & Game Development for Kids" />
-  <meta name="twitter:description" content="Learn programming and math from the ground up with Lua and Turtle Graphics. Patient, individualized tutoring online over Zoom." />
+  <meta name="twitter:description" content="Learn programming and math from the ground up with Lua and Turtle Graphics. Patient, individualized tutoring, in person in NYC and online over Zoom." />
   <meta name="twitter:image" content="https://conleytutoring.com/og-image.jpg" />
-  <meta name="twitter:image:alt" content="Conley Tutoring — coding and game development tutoring for kids of any age. Online over Zoom. Photo of tutor Luke Conley." />
+  <meta name="twitter:image:alt" content="Conley Tutoring — coding and game development tutoring for kids of any age. In person in NYC and over Zoom. Photo of tutor Luke Conley." />
 
   <link rel="canonical" href="https://conleytutoring.com/" />
 
@@ -47,11 +47,11 @@
         "@id": "https://conleytutoring.com/#business",
         "name": "Conley Tutoring",
         "url": "https://conleytutoring.com/",
-        "description": "One-on-one tutoring in coding, math, and game development using Lua and Turtle Graphics, online over Zoom.",
+        "description": "One-on-one tutoring in coding, math, and game development using Lua and Turtle Graphics, in person in NYC and online over Zoom.",
         "email": "luke@conleytutoring.com",
         "image": "https://conleytutoring.com/og-image.jpg",
         "logo": "https://conleytutoring.com/favicon.svg",
-        "priceRange": "$150 per hour",
+        "priceRange": "$90 per hour",
         "founder": { "@id": "https://conleytutoring.com/#luke" },
         "address": {
           "@type": "PostalAddress",
@@ -59,7 +59,10 @@
           "addressRegion": "NY",
           "addressCountry": "US"
         },
-        "areaServed": { "@type": "Country", "name": "United States" },
+        "areaServed": [
+          { "@type": "City", "name": "New York City" },
+          { "@type": "Country", "name": "United States" }
+        ],
         "knowsAbout": [
           "Computer programming",
           "Lua programming language",
@@ -75,7 +78,17 @@
             {
               "@type": "Offer",
               "priceCurrency": "USD",
-              "price": "150",
+              "price": "90",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "In-person tutoring",
+                "description": "One-on-one coding, math, and game development sessions in person in New York City."
+              }
+            },
+            {
+              "@type": "Offer",
+              "priceCurrency": "USD",
+              "price": "90",
               "itemOffered": {
                 "@type": "Service",
                 "name": "Online tutoring",
@@ -124,7 +137,6 @@
       --accent:        #4b62e8;   /* code blue */
       --accent-tint:   #e8ecfd;
       --amber:         #b7791f;
-      --amber-tint:    #fdf3e0;
 
       --radius:        16px;
       --radius-sm:     10px;
@@ -196,7 +208,15 @@
     .brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 700; letter-spacing: -.02em; font-size: 1.08rem; color: var(--ink); text-decoration: none; }
     .brand:hover { color: var(--ink); }
     .brand-mark { width: 34px; height: 34px; flex: none; }
-    .brand small { display: block; font-weight: 500; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); }
+    /* The tagline sits beside the name once the header has room for name,
+       tagline, and CTA on one line; below that it tucks under the name. */
+    .brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+    .brand-name { white-space: nowrap; }
+    .tagline { font-size: .75rem; font-weight: 400; letter-spacing: 0; color: var(--ink-faint); text-wrap: balance; }
+    @media (min-width: 800px) {
+      .brand-text { flex-direction: row; align-items: baseline; gap: .85rem; }
+      .tagline { font-size: .88rem; white-space: nowrap; }
+    }
 
     /* ---------- Buttons ---------- */
     .btn {
@@ -209,8 +229,6 @@
     .btn:active { transform: translateY(1px); }
     .btn-primary { background: var(--brand); color: #fff; box-shadow: var(--shadow-sm); }
     .btn-primary:hover { background: var(--brand-deep); color: #fff; box-shadow: var(--shadow-md); }
-    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
-    .btn-ghost:hover { background: var(--bg-tint); color: var(--ink); border-color: var(--brand); }
     .btn-lg { padding: 1rem 1.8rem; font-size: 1.05rem; }
     /* The header CTA and the mobile booking bar are complements across a single
        boundary, so exactly one of them is ever on screen. Below 640px the header
@@ -233,13 +251,6 @@
     @media (min-width: 900px) {
       .hero-grid { grid-template-columns: 1.15fr .85fr; }
     }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: .5rem;
-      font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
-      color: var(--brand-deep); background: var(--brand-tint);
-      padding: .4rem .8rem; border-radius: 999px; margin-bottom: 1.25rem;
-    }
-    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
     .hero h1 { font-size: clamp(2.05rem, 5.2vw, 3.25rem); }
     .hero h1 .grad {
       background: linear-gradient(100deg, var(--brand) 10%, var(--accent) 95%);
@@ -278,7 +289,7 @@
     }
     .turtle-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
     .draw-path {
-      fill: none; stroke: url(#turtleGrad); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+      fill: none; stroke: #1fae5a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
       stroke-dasharray: 1840; stroke-dashoffset: 1840;
     }
     /* the arrow-shaped turtle head that crawls along the path (motion via SMIL) */
@@ -332,53 +343,11 @@
 
     /* ---------- Prose blocks ---------- */
     .section-head { max-width: 60ch; margin-bottom: 2.25rem; }
-    .section-head .eyebrow { margin-bottom: .9rem; }
-    .section-head h2 { font-size: clamp(1.6rem, 3.6vw, 2.3rem); }
+    .section-head h2, .prose h2 { font-size: clamp(1.6rem, 3.6vw, 2.3rem); }
+    .prose h2 { color: var(--ink); margin-bottom: 1.25rem; }
     .prose p + p { margin-top: 1.15rem; }
     .prose { color: var(--ink-soft); max-width: 68ch; }
     .prose strong { color: var(--ink); font-weight: 600; }
-
-    /* ---------- Tabs ---------- */
-    /* Progressive enhancement: without JS every panel is visible with its own heading.
-       JS adds .js-tabs, which reveals the tablist and hides the per-panel headings. */
-    .tabs .tablist { display: none; }
-    .tabs.js-tabs .tablist {
-      display: flex; flex-wrap: wrap; gap: .35rem;
-      border-bottom: 1px solid var(--line); margin-bottom: 1.75rem;
-    }
-    .tab {
-      font: inherit; font-weight: 600; cursor: pointer;
-      background: none; border: none; border-bottom: 2px solid transparent;
-      padding: .7rem .95rem; margin-bottom: -1px;
-      color: var(--ink-faint); border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-      transition: color .2s ease, border-color .2s ease, background .2s ease;
-    }
-    .tab:hover { color: var(--ink); background: var(--bg-tint); }
-    .tab[aria-selected="true"] { color: var(--brand-deep); border-bottom-color: var(--brand); }
-    .tabpanel + .tabpanel { margin-top: 2rem; }
-    .tabpanel h3 { font-size: 1.15rem; color: var(--ink); margin-bottom: .9rem; }
-    .tabs.js-tabs .tabpanel + .tabpanel { margin-top: 0; }
-    .tabs.js-tabs .tabpanel h3 { display: none; }
-    .tabpanel[hidden] { display: none; }
-
-    /* ---------- Feature trio ---------- */
-    .features { display: grid; gap: 1.1rem; grid-template-columns: 1fr; margin-top: 2.5rem; }
-    @media (min-width: 720px) { .features { grid-template-columns: repeat(3, 1fr); } }
-    .feature {
-      background: var(--bg-elevated); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 1.5rem 1.4rem; box-shadow: var(--shadow-sm);
-      transition: transform .15s ease, box-shadow .2s ease, border-color .2s ease;
-    }
-    .feature:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: #d3e2db; }
-    .feature .ficon {
-      width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
-      background: var(--brand-tint); color: var(--brand-deep); margin-bottom: 1rem;
-    }
-    .feature .ficon svg { width: 24px; height: 24px; }
-    .feature h3 { font-size: 1.12rem; margin-bottom: .4rem; }
-    .feature p { color: var(--ink-soft); font-size: .96rem; }
-    .feature:nth-child(2) .ficon { background: var(--accent-tint); color: var(--accent); }
-    .feature:nth-child(3) .ficon { background: var(--amber-tint); color: var(--amber); }
 
     /* ---------- Tech chips ---------- */
     .chips { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.8rem; }
@@ -389,18 +358,6 @@
     }
     .chip b { color: var(--ink); font-weight: 600; }
     .chip .swatch { width: 9px; height: 9px; border-radius: 50%; }
-
-    /* ---------- Callout ---------- */
-    .callout {
-      display: flex; gap: 1.1rem; align-items: flex-start;
-      background: linear-gradient(180deg, var(--brand-tint), #f0f9f4);
-      border: 1px solid #cbe7d8; border-left: 4px solid var(--brand);
-      border-radius: var(--radius); padding: 1.5rem 1.6rem; margin-top: 2.5rem;
-      color: #23453a;
-    }
-    .callout svg { width: 26px; height: 26px; color: var(--brand); flex: none; margin-top: .1rem; }
-    .callout p { font-size: .98rem; }
-    .callout strong { color: #123528; }
 
     /* ---------- About ---------- */
     .about { background: var(--bg-tint); border-block: 1px solid var(--line); }
@@ -451,7 +408,6 @@
       border-bottom: 1px solid var(--line);
     }
     .testimonials .section-head { max-width: 60ch; margin-inline: auto; text-align: center; margin-bottom: 1.9rem; }
-    .testimonials .section-head .eyebrow { margin-inline: auto; }
     .tcard {
       max-width: 68ch; margin-inline: auto;
       background: var(--bg-elevated); border: 1px solid var(--line);
@@ -475,52 +431,6 @@
     .tcard .who .name { font-weight: 600; font-size: .95rem; color: var(--ink); }
     .tcard .who .rel { font-size: .85rem; color: var(--ink-faint); }
 
-    /* ---------- FAQ ---------- */
-    /* Native <details>, so the dropdowns open, take focus, and are keyboard
-       operable with no JS. Nothing in the script block touches this section. */
-    .faq-list { display: grid; gap: .75rem; max-width: 68ch; }
-    .faq-item {
-      background: var(--bg-elevated); border: 1px solid var(--line);
-      border-radius: var(--radius); box-shadow: var(--shadow-sm);
-      transition: border-color .2s ease, box-shadow .2s ease;
-    }
-    .faq-item[open] { border-color: #d3e2db; box-shadow: var(--shadow-md); }
-    .faq-q {
-      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-      padding: 1.15rem 1.4rem; cursor: pointer;
-      font-weight: 600; font-size: 1.02rem; color: var(--ink);
-      border-radius: var(--radius);
-      transition: color .2s ease;
-    }
-    /* Kill the native disclosure triangle in both engines; the chevron replaces it. */
-    .faq-q { list-style: none; }
-    .faq-q::-webkit-details-marker { display: none; }
-    .faq-q:hover { color: var(--brand-deep); }
-    .faq-q .chev {
-      width: 20px; height: 20px; flex: none; color: var(--ink-faint);
-      transition: transform .2s ease, color .2s ease;
-    }
-    .faq-item[open] > .faq-q .chev { transform: rotate(180deg); color: var(--brand); }
-    .faq-a { padding: 0 1.4rem 1.35rem; color: var(--ink-soft); font-size: .98rem; max-width: 62ch; }
-    .faq-a p + p { margin-top: .9rem; }
-
-    /* ---------- Rates / CTA ---------- */
-    /* #approach, #faq, and #book share a background, so each stacked pair's
-       block padding reads as one oversized gap. Trim the top half of each seam. */
-    #faq, #book { padding-block-start: clamp(1rem, 2.5vw, 1.75rem); }
-    /* One rate. The card holds a 26rem column so it stays a card rather than
-       stretching into a banner, and centers in whatever width it is given. */
-    .rates { max-width: 26rem; margin: 2.25rem auto 0; }
-    .rate-card {
-      background: var(--bg-elevated); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 1.6rem; box-shadow: var(--shadow-sm);
-    }
-    .rate-card.featured { border-color: var(--brand); box-shadow: var(--shadow-md); }
-    .rate-card h3 { font-size: 1.02rem; color: var(--ink-soft); font-weight: 600; }
-    .rate-card .price { font-size: 2.4rem; font-weight: 700; letter-spacing: -.03em; margin: .35rem 0 .1rem; }
-    .rate-card .price span { font-size: .95rem; font-weight: 500; color: var(--ink-faint); letter-spacing: 0; }
-    .rate-card p { color: var(--ink-faint); font-size: .92rem; }
-
     /* ---------- Final CTA band ---------- */
     .cta-band { background: var(--ink); color: #eaf2ee; border-radius: clamp(20px, 4vw, 28px); padding: clamp(2.25rem, 6vw, 3.5rem); text-align: center; position: relative; overflow: hidden; }
     .cta-band::before {
@@ -536,6 +446,18 @@
     .cta-band .btn-primary:hover { background: #eaf2ee; color: var(--brand-deep); }
     .cta-band .fineprint { margin-top: 1.1rem; font-size: .85rem; color: #8ba79b; }
     .cta-band .fineprint a { color: #d8e6e0; }
+    /* Booking on the left, the rate on the right of a hairline. Stacked, the
+       hairline runs across the top of the rate instead. */
+    .cta-grid { display: grid; gap: clamp(2rem, 5vw, 3rem); align-items: center; }
+    .cta-rate { border-top: 1px solid rgba(255,255,255,.16); padding-top: clamp(2rem, 5vw, 3rem); }
+    .cta-rate h3 { font-size: 1.02rem; font-weight: 600; color: #d8e6e0; }
+    .cta-rate .price { font-size: 2.9rem; font-weight: 700; line-height: 1.15; letter-spacing: -.03em; color: #fff; margin-top: .35rem; }
+    .cta-rate .price span { font-size: .95rem; font-weight: 500; letter-spacing: 0; color: #b9cbc3; }
+    .cta-band .cta-rate p { margin-top: .5rem; font-size: .95rem; max-width: 26ch; }
+    @media (min-width: 800px) {
+      .cta-grid { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+      .cta-rate { border-top: 0; padding-top: 0; border-left: 1px solid rgba(255,255,255,.16); padding-left: clamp(2rem, 5vw, 3rem); }
+    }
 
     /* ---------- Footer ---------- */
     footer.site-footer { padding-block: 2.5rem; border-top: 1px solid var(--line); }
@@ -587,13 +509,16 @@
   <!-- ===== Header ===== -->
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="#top" aria-label="Conley Tutoring home">
+      <a class="brand" href="#top">
         <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
           <rect width="40" height="40" rx="11" fill="#e2f7e6"/>
           <!-- turtle-graphics cursor: an arrowhead pointing along its heading -->
           <path d="M20 7.5 L29.5 29.5 L20 24.5 L10.5 29.5 Z" fill="#1fae5a" stroke="#1fae5a" stroke-width="1.6" stroke-linejoin="round"/>
         </svg>
-        <span>Conley Tutoring<small>Code · Math · Game Dev</small></span>
+        <span class="brand-text">
+          <span class="brand-name">Conley Tutoring</span>
+          <span class="tagline">embodied, accessible STEM knowledge for all</span>
+        </span>
       </a>
       <a class="btn btn-primary header-cta" href="https://calendly.com/luke-conley/turtle-coding-intro" target="_blank" rel="noopener">Book a free call</a>
     </div>
@@ -606,21 +531,15 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <span class="eyebrow">Coding &amp; game development tutoring</span>
-          <h1>Building <span class="grad">confidence, grades &amp; executive functioning</span> through coding and game design.</h1>
+          <h1>Building <span class="grad">confidence, grades, and executive functioning</span> through coding and game design.</h1>
           <p class="hero-lede">One-on-one tutoring that teaches programming and math from the ground up with <strong>Lua</strong> and <strong>Turtle Graphics</strong> — for kids as young as preschool, and useful all the way through college.</p>
           <div class="hero-actions">
             <a class="btn btn-primary btn-lg" href="https://calendly.com/luke-conley/turtle-coding-intro" target="_blank" rel="noopener">Book a free intro call</a>
-            <a class="btn btn-ghost btn-lg" href="#approach">See the approach</a>
           </div>
           <div class="hero-meta">
             <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="16" rx="2"/><path d="m22 8-6 4 6 4V8Z"/></svg>
-              Online over Zoom
-            </span>
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              Free introductory call
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              In person in NYC &amp; over Zoom
             </span>
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 8v4l3 2"/></svg>
@@ -633,54 +552,14 @@
         <div class="turtle-card reveal" role="group" aria-roledescription="carousel" aria-label="Turtle Graphics examples">
           <div class="chrome">
             <i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i>
-            <span class="file" aria-hidden="true">spiral.lua</span>
+            <span class="file" aria-hidden="true">invaders.lua</span>
           </div>
 
           <div class="slides">
             <div class="slides-track">
-            <!-- ===== Panel 1 · Spiral ===== -->
-            <div class="slide is-active" data-file="spiral.lua"
-                 role="group" aria-roledescription="slide" aria-label="1 of 3: Spiral">
-              <div class="turtle-stage">
-                <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="turtleGrad" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#1fae5a"/>
-                      <stop offset="100%" stop-color="#4b62e8"/>
-                    </linearGradient>
-                  </defs>
-                  <!-- a spiral of rotating squares, the classic turtle-graphics figure -->
-                  <!-- line reveal is SMIL (not CSS) so it shares one timeline with the turtle and never drifts -->
-                  <path id="spiral" class="draw-path" d="
-                    M150 150 l0 -20 l20 0 l0 24 l-28 0 l0 -32 l36 0 l0 40 l-44 0 l0 -48 l52 0 l0 56
-                    l-60 0 l0 -64 l68 0 l0 72 l-76 0 l0 -80 l84 0 l0 88 l-92 0 l0 -96 l100 0 l0 104
-                    l-108 0 l0 -112 l116 0 l0 120">
-                    <animate attributeName="stroke-dashoffset" dur="7s" repeatCount="indefinite"
-                      calcMode="linear" keyTimes="0;0.55;0.82;1" values="1840;0;0;0"/>
-                    <animate attributeName="opacity" dur="7s" repeatCount="indefinite"
-                      calcMode="linear" keyTimes="0;0.55;0.82;1" values="1;1;1;0"/>
-                  </path>
-                  <!-- the turtle: an arrowhead pointing along its heading, crawling the path -->
-                  <path class="turtle-cursor" d="M11 0 L-8 -8.5 L-2.5 0 L-8 8.5 Z">
-                    <animateMotion dur="7s" repeatCount="indefinite" rotate="auto"
-                      calcMode="linear" keyTimes="0;0.55;0.82;1" keyPoints="0;1;1;1">
-                      <mpath xlink:href="#spiral"/>
-                    </animateMotion>
-                    <animate attributeName="opacity" dur="7s" repeatCount="indefinite"
-                      calcMode="linear" keyTimes="0;0.55;0.82;1" values="1;1;1;0"/>
-                  </path>
-                </svg>
-              </div>
-              <pre class="code-strip"><code><span class="c">-- draw a spiral</span>
-<span class="k">for</span> i = <span class="n">1</span>, <span class="n">32</span> <span class="k">do</span>
-  <span class="k">forward</span>(i * <span class="n">4</span>)
-  <span class="k">right</span>(<span class="n">90</span>)
-<span class="k">end</span></code></pre>
-            </div>
-
-            <!-- ===== Panel 2 · Game ===== -->
-            <div class="slide" data-file="invaders.lua"
-                 role="group" aria-roledescription="slide" aria-label="2 of 3: Space shooter game">
+            <!-- ===== Panel 1 · Game ===== -->
+            <div class="slide is-active" data-file="invaders.lua"
+                 role="group" aria-roledescription="slide" aria-label="1 of 3: Space shooter game">
               <div class="turtle-stage stage-dark">
                 <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <!-- starfield -->
@@ -727,17 +606,45 @@
 <span class="k">end</span></code></pre>
             </div>
 
+            <!-- ===== Panel 2 · Spiral ===== -->
+            <div class="slide" data-file="spiral.lua"
+                 role="group" aria-roledescription="slide" aria-label="2 of 3: Spiral">
+              <div class="turtle-stage">
+                <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+                  <!-- a spiral of rotating squares, the classic turtle-graphics figure -->
+                  <!-- line reveal is SMIL (not CSS) so it shares one timeline with the turtle and never drifts -->
+                  <path id="spiral" class="draw-path" d="
+                    M150 150 l0 -20 l20 0 l0 24 l-28 0 l0 -32 l36 0 l0 40 l-44 0 l0 -48 l52 0 l0 56
+                    l-60 0 l0 -64 l68 0 l0 72 l-76 0 l0 -80 l84 0 l0 88 l-92 0 l0 -96 l100 0 l0 104
+                    l-108 0 l0 -112 l116 0 l0 120">
+                    <animate attributeName="stroke-dashoffset" dur="7s" repeatCount="indefinite"
+                      calcMode="linear" keyTimes="0;0.55;0.82;1" values="1840;0;0;0"/>
+                    <animate attributeName="opacity" dur="7s" repeatCount="indefinite"
+                      calcMode="linear" keyTimes="0;0.55;0.82;1" values="1;1;1;0"/>
+                  </path>
+                  <!-- the turtle: an arrowhead pointing along its heading, crawling the path -->
+                  <path class="turtle-cursor" d="M11 0 L-8 -8.5 L-2.5 0 L-8 8.5 Z">
+                    <animateMotion dur="7s" repeatCount="indefinite" rotate="auto"
+                      calcMode="linear" keyTimes="0;0.55;0.82;1" keyPoints="0;1;1;1">
+                      <mpath xlink:href="#spiral"/>
+                    </animateMotion>
+                    <animate attributeName="opacity" dur="7s" repeatCount="indefinite"
+                      calcMode="linear" keyTimes="0;0.55;0.82;1" values="1;1;1;0"/>
+                  </path>
+                </svg>
+              </div>
+              <pre class="code-strip"><code><span class="c">-- draw a spiral</span>
+<span class="k">for</span> i = <span class="n">1</span>, <span class="n">32</span> <span class="k">do</span>
+  <span class="k">forward</span>(i * <span class="n">4</span>)
+  <span class="k">right</span>(<span class="n">90</span>)
+<span class="k">end</span></code></pre>
+            </div>
+
             <!-- ===== Panel 3 · Pythagorean theorem ===== -->
             <div class="slide" data-file="pythagoras.lua"
                  role="group" aria-roledescription="slide" aria-label="3 of 3: Pythagorean theorem">
               <div class="turtle-stage">
                 <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="pythGrad" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#1fae5a"/>
-                      <stop offset="100%" stop-color="#4b62e8"/>
-                    </linearGradient>
-                  </defs>
                   <!-- one envelope group: fades the whole figure in at the start, out at the end -->
                   <g>
                     <animate attributeName="opacity" dur="9s" repeatCount="indefinite"
@@ -763,7 +670,7 @@
 
                     <!-- the triangle, drawn by the turtle -->
                     <path id="triangle" d="M115 180 L115 120 L195 180 Z" fill="none"
-                      stroke="url(#pythGrad)" stroke-width="3" stroke-linejoin="round"
+                      stroke="#1fae5a" stroke-width="3" stroke-linejoin="round"
                       stroke-dasharray="240" stroke-dashoffset="240">
                       <animate attributeName="stroke-dashoffset" dur="9s" repeatCount="indefinite"
                         keyTimes="0;0.34;1" values="240;0;0" calcMode="linear"/>
@@ -785,10 +692,10 @@
                   </g>
                 </svg>
               </div>
-              <pre class="code-strip"><code><span class="c">-- prove a² + b² = c²</span>
-<span class="k">forward</span>(<span class="n">90</span>)   <span class="c">-- leg a</span>
-<span class="k">right</span>(<span class="n">90</span>); <span class="k">forward</span>(<span class="n">120</span>) <span class="c">-- leg b</span>
-back_to_start()  <span class="c">-- hyp c = 150</span></code></pre>
+              <pre class="code-strip"><code><span class="c">-- a² + b² = c²</span>
+<span class="k">forward</span>(<span class="n">60</span>)               <span class="c">-- a</span>
+<span class="k">right</span>(<span class="n">127</span>); <span class="k">forward</span>(<span class="n">100</span>)  <span class="c">-- c</span>
+<span class="k">right</span>(<span class="n">143</span>); <span class="k">forward</span>(<span class="n">80</span>)   <span class="c">-- b</span></code></pre>
             </div>
             </div>
           </div>
@@ -802,8 +709,8 @@ back_to_start()  <span class="c">-- hyp c = 150</span></code></pre>
               <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.6 17.6 12 9.5 17.4Z"/></svg>
             </button>
             <div class="carousel-dots" role="group" aria-label="Choose an example">
-              <button class="cdot is-active" type="button" aria-current="true" aria-label="Show example 1 of 3: Spiral"></button>
-              <button class="cdot" type="button" aria-label="Show example 2 of 3: Space shooter game"></button>
+              <button class="cdot is-active" type="button" aria-current="true" aria-label="Show example 1 of 3: Space shooter game"></button>
+              <button class="cdot" type="button" aria-label="Show example 2 of 3: Spiral"></button>
               <button class="cdot" type="button" aria-label="Show example 3 of 3: Pythagorean theorem"></button>
             </div>
             <div class="carousel-step">
@@ -828,17 +735,31 @@ back_to_start()  <span class="c">-- hyp c = 150</span></code></pre>
             <div class="avatar"></div>
             <h2>Luke Conley</h2>
             <p class="role">Coding, math &amp; game development tutor</p>
+            <!-- Bullet for the list below. The white strokes are the card background
+                 showing between the shell and the limbs. -->
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+              <symbol id="turtle-icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="4" r="2.7"/>
+                <ellipse cx="5.2" cy="8.6" rx="3.3" ry="1.9" transform="rotate(35 5.2 8.6)"/>
+                <ellipse cx="18.8" cy="8.6" rx="3.3" ry="1.9" transform="rotate(-35 18.8 8.6)"/>
+                <ellipse cx="6" cy="18.8" rx="2.8" ry="1.7" transform="rotate(-45 6 18.8)"/>
+                <ellipse cx="18" cy="18.8" rx="2.8" ry="1.7" transform="rotate(45 18 18.8)"/>
+                <path d="M10.9 20h2.2L12 23.4Z"/>
+                <ellipse cx="12" cy="13.4" rx="6.6" ry="7.3" stroke="#fff" stroke-width="1.3"/>
+                <path d="m12 9.6 3 1.8v3.8l-3 1.8-3-1.8v-3.8Z" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+              </symbol>
+            </svg>
             <ul class="credlist">
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#turtle-icon"/></svg>
                 7+ years working directly with children
               </li>
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#turtle-icon"/></svg>
                 8+ years of coding experience
               </li>
               <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#turtle-icon"/></svg>
                 15+ years of involvement in the special needs community
               </li>
             </ul>
@@ -846,12 +767,12 @@ back_to_start()  <span class="c">-- hyp c = 150</span></code></pre>
         </aside>
 
         <div class="prose reveal">
-          <span class="eyebrow">Who I am</span>
-          <p style="margin-top:.9rem">My name is <strong>Luke Conley.</strong></p>
+          <h2>Who I am</h2>
+          <p>My name is <strong>Luke Conley.</strong></p>
           <p>I've been a one-on-one for children with autism, a professional software engineer, and an NYC high school computer science teacher.</p>
-          <p>I built <a href="https://luaturtle.com/">luaturtle.com</a> to bridge the gap between the emotional and intellectual sides of STEM learning.</p>
-          <p>I bring a positive, grounding perspective to learning coding and math. For me, this is just one more step in a lifetime of working alongside kids in pursuit of creative learning and growth.</p>
-          <p>If this might benefit a student you know, read more about my approach or <a href="https://calendly.com/luke-conley/turtle-coding-intro">book a free intro call.</a></p>
+          <p>My background in mental health means I approach learning about coding and math primarily through the lens of <strong>self-esteem and confidence,</strong> not grades.</p>
+          <p>I built <a href="https://luaturtle.com/">luaturtle.com</a> to make that learning visible and accessible through an embodied, human-friendly lens.</p>
+          <p> I bring a <strong>patient, positive, grounding perspective</strong> to every learning situation. If this might benefit a student you know, <a href="https://calendly.com/luke-conley/turtle-coding-intro">book a free intro call.</a></p>
         </div>
       </div>
     </section>
@@ -872,11 +793,11 @@ back_to_start()  <span class="c">-- hyp c = 150</span></code></pre>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2Z"/></svg>
           </div>
           <blockquote>
-            <p>My 8 year old nephew is extremely shy and it takes a lot of patience to bring him out of his shell, so finding the right activity for him has been hard.</p>
+            <p><strong>My 8 year old nephew is extremely shy and it takes a lot of patience to bring him out of his shell</strong>, so finding the right activity for him has been hard.</p>
             <p> I wanted to give him something that tapped into his interests (he loves Roblox) so I figured coding might be a good bridge to him engaging with what he already likes more creatively.</p>
-            <p>Luke met him exactly where he was, moved at his pace, and made the lessons fun enough that he forgot to be nervous and is loving building things with code.</p>
-            <p>I've even learned a ton just watching them and am loving how accessible and fun it was and how nice it&rsquo;s been to connect with him about the things he&rsquo;s building.</p> 
-            <p>I&rsquo;ve also seen him grow in his willingness to try new things and work through challenges. Can&rsquo;t recommend turtle tutoring enough!</p>
+            <p><strong>Luke met him exactly where he was</strong>, moved at his pace, and made the lessons fun enough that he forgot to be nervous and is loving building things with code.</p>
+            <p>I've even learned a ton just watching them and am <strong>loving how accessible and fun it was</strong> and how nice it&rsquo;s been to connect with him about the things he&rsquo;s building.</p>
+            <p>I&rsquo;ve also seen him <strong>grow in his willingness to try new things</strong> and work through challenges. Can&rsquo;t recommend turtle tutoring enough!</p>
           </blockquote>
           <figcaption class="who">
             <span><span class="name">From the family of Algie, an 8-year-old student</span><br></span>
@@ -885,148 +806,26 @@ back_to_start()  <span class="c">-- hyp c = 150</span></code></pre>
       </div>
     </section>
 
-    <!-- ===== Approach ===== -->
-    <section id="approach">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">The approach</span>
-          <h2>Two proven tools, one intuitive path into code and math.</h2>
-        </div>
-        <div class="tabs reveal">
-          <div class="tablist" role="tablist" aria-label="The approach">
-            <button class="tab" type="button" role="tab" id="tab-turtle" aria-controls="panel-turtle" aria-selected="true">About Turtle Code</button>
-            <button class="tab" type="button" role="tab" id="tab-lua" aria-controls="panel-lua" aria-selected="false" tabindex="-1">About Lua</button>
-          </div>
-
-          <div class="prose tabpanel" role="tabpanel" id="panel-turtle" aria-labelledby="tab-turtle" tabindex="0">
-            <h3>About Turtle Graphics</h3>
-            <p>Turtle Graphics allows users to make interactive art with math and code. It was codeveloped by MIT professors, children, and their schoolteachers in the 1960s and ’70s.</p>
-            <p>Users control the movement of a little avatar (nicknamed a “Turtle”) that moves through space a bit like a person does, using only four commands: move forward, move back, turn left, and turn right.</p>
-            <p>This simple design constraint lets people reason about math and engineering problems using the same everyday thinking we use to walk to a friend’s house.</p>
-            <p>This familiarity makes it straightforward to break “hard” problems down into small, recognizable parts. The results on student progress can be remarkable.</p>
-            <p>(It’s also a lot of fun.)</p>
-          </div>
-
-          <div class="prose tabpanel" role="tabpanel" id="panel-lua" aria-labelledby="tab-lua" tabindex="0">
-            <h3>About the Lua Language</h3>
-            <p>Over the years, multiple versions of Turtle Graphics have been built, using different programming languages.</p>
-            <p>I built <a href="https://luaturtle.com/">luaturtle.com</a>, which uses the Lua language, because of its widespread use in game development. World of Warcraft, Roblox, Crysis, and Balatro all use Lua in one way or another.</p>
-            <p>Lua is very simple, and an excellent language for beginners.</p>
-            <p>Because of the strong similarities between Turtle Art and videogames in general, this makes Lua Turtle Graphics an ideal fit for any student with a preexisting interest in gaming or game development.</p>
-          </div>
-        </div>
-
-        <div class="features">
-          <div class="feature reveal">
-            <div class="ficon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
-            </div>
-            <h3>Coding, from the ground up</h3>
-            <p>Concrete, step-by-step thinking that turns abstract math into something students can see, move, and control.</p>
-          </div>
-          <div class="feature reveal">
-            <div class="ficon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M8 10v4"/><circle cx="16" cy="11" r="1"/><circle cx="18" cy="14" r="1"/></svg>
-            </div>
-            <h3>Game development</h3>
-            <p>The same language behind real, beloved games — so the skills students build lead somewhere they already care about.</p>
-          </div>
-          <div class="feature reveal">
-            <div class="ficon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-4 12.7V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.3A7 7 0 0 0 12 2Z"/><path d="M9 22h6"/></svg>
-            </div>
-            <h3>Confidence &amp; executive function</h3>
-            <p>Small, visible wins build focus, planning, and the belief that <em>“I can figure this out.”</em></p>
-          </div>
-        </div>
-
-        <div class="callout reveal">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"/></svg>
-          <p>These methods are <strong>especially useful for students who are sensitive, have a diagnosed learning difficulty, or have been told they “don’t have a brain for math.”</strong></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== FAQ ===== -->
-    <section id="faq">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">Questions</span>
-          <h2>The practical details, answered.</h2>
-        </div>
-
-        <div class="faq-list reveal">
-          <details class="faq-item">
-            <summary class="faq-q">
-              <span>How long is a typical session, and how often?</span>
-              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <div class="faq-a">
-              <!-- TODO (fixes.md item 6): replace with the real answer. Session length and cadence. -->
-              <p>Weekly is good, but more or less often is feasible, depending on the student.</p> 
-              <p>Turtle work tends to "stick" in a way that makes "grinding" less necessary than we're used to.</p>
-            </div>
-          </details>
-          <details class="faq-item">
-            <summary class="faq-q">
-              <span>What makes this different from other math tutoring?</span>
-              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <div class="faq-a">
-              <!-- TODO (fixes.md item 6): replace with the real answer. How this differs from other math tutoring. -->
-              <p>Turtle coding is all about making mathematical ideas <em>feel familiar.</em></p>
-              <p>This means "lightbulb moments" become more frequent and repetable.</p> 
-              <p>Anxiety goes down as the student recognizes their growing competence.</p>
-            </div>
-          </details>
-          <details class="faq-item">
-            <summary class="faq-q">
-              <span>What is the cancellation policy?</span>
-              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <div class="faq-a">
-              <!-- TODO (fixes.md item 6): replace with the real answer. The cancellation policy. -->
-              <p>I don't enforce a fee for cancellations. Just keep me in the loop as you can.</p>
-            </div>
-          </details>
-          <details class="faq-item">
-            <summary class="faq-q">
-              <span>What does my kid need — computer, browser, headphones?</span>
-              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <div class="faq-a">
-              <!-- TODO (fixes.md item 6): replace with the real answer. What a student needs to get set up. -->
-              <p>A computer with an internet connection, and the video conference software of your choice.</p>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
     <!-- ===== Rates + CTA ===== -->
     <section id="book">
       <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">Rates &amp; logistics</span>
-          <h2>Simple, transparent pricing.</h2>
-        </div>
-
-        <div class="rates">
-          <div class="rate-card featured reveal">
-            <h3>Online tutoring</h3>
-            <div class="price">$150<span> / hour</span></div>
-            <p>One-on-one sessions over video conference, wherever you are.</p>
+        <div class="cta-band reveal">
+          <div class="cta-grid">
+            <div>
+              <h2>Book a free introductory call</h2>
+              <p>We’ll figure out together whether this is a good fit. No pressure, no cost.</p>
+              <a class="btn btn-primary btn-lg" href="https://calendly.com/luke-conley/turtle-coding-intro" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                Book a Free Introductory Call
+              </a>
+              <p class="fineprint">Or email me directly at <a href="mailto:luke@conleytutoring.com">luke@conleytutoring.com</a></p>
+            </div>
+            <div class="cta-rate">
+              <h3>One-on-one tutoring</h3>
+              <div class="price">$90<span> / hour</span></div>
+              <p>In person in NYC, or over Zoom wherever you are.</p>
+            </div>
           </div>
-        </div>
-
-        <div class="cta-band reveal" style="margin-top:2.75rem">
-          <h2>Book a free introductory call</h2>
-          <p>We’ll figure out together whether this is a good fit. No pressure, no cost.</p>
-          <a class="btn btn-primary btn-lg" href="https://calendly.com/luke-conley/turtle-coding-intro" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-            Book a Free Introductory Call
-          </a>
-          <p class="fineprint">Or email me directly at <a href="mailto:luke@conleytutoring.com">luke@conleytutoring.com</a></p>
         </div>
       </div>
     </section>
@@ -1036,7 +835,6 @@ back_to_start()  <span class="c">-- hyp c = 150</span></code></pre>
   <footer class="site-footer">
     <div class="wrap">
       <span>© <span id="year"></span> Conley Tutoring · NYC</span>
-      <span>Code · Math · Game Development · Built with Lua &amp; Turtle Graphics</span>
     </div>
   </footer>
 
@@ -1090,47 +888,6 @@ back_to_start()  <span class="c">-- hyp c = 150</span></code></pre>
         }
       });
       gates.forEach(function (g) { io.observe(g); });
-    })();
-
-    // Tabs: activate on click, with roving-tabindex arrow-key navigation
-    (function () {
-      document.querySelectorAll('.tabs').forEach(function (tabs) {
-        var tablist = tabs.querySelector('.tablist');
-        var buttons = Array.prototype.slice.call(tabs.querySelectorAll('.tab'));
-        var panels  = buttons.map(function (b) { return document.getElementById(b.getAttribute('aria-controls')); });
-        if (!tablist || buttons.length < 2 || panels.some(function (p) { return !p; })) return;
-
-        function select(n, focus) {
-          buttons.forEach(function (b, idx) {
-            var on = idx === n;
-            b.setAttribute('aria-selected', on ? 'true' : 'false');
-            b.tabIndex = on ? 0 : -1;
-            panels[idx].hidden = !on;
-          });
-          if (focus) buttons[n].focus();
-        }
-
-        buttons.forEach(function (b, idx) {
-          b.addEventListener('click', function () { select(idx, false); });
-        });
-
-        tablist.addEventListener('keydown', function (e) {
-          var i = buttons.indexOf(document.activeElement);
-          if (i === -1) return;
-          var n = null;
-          if (e.key === 'ArrowRight') n = (i + 1) % buttons.length;
-          else if (e.key === 'ArrowLeft') n = (i - 1 + buttons.length) % buttons.length;
-          else if (e.key === 'Home') n = 0;
-          else if (e.key === 'End') n = buttons.length - 1;
-          if (n === null) return;
-          e.preventDefault();
-          select(n, true);
-        });
-
-        // Only take over the layout once the interactive behaviour is wired up
-        tabs.classList.add('js-tabs');
-        select(0, false);
-      });
     })();
 
     // Turtle-graphics example carousel: auto-advance + manual controls

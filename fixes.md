@@ -33,6 +33,7 @@ Add `twitter:card` set to `summary_large_image` while in there.
 The share image is not hand-drawn, it is rendered from `assets/og-card.html` by headless Chrome at 2x and downsampled to 1200x630.
 That template carries the regeneration commands in a comment at the top and copies its colors and brand mark from `public/index.html`.
 (2026-08-20: the meta row changed from "NYC in-person & Zoom" to "Online over Zoom" when in-person tutoring came off the site, and the card was re-rendered. Only that row's pixels moved; the rest of the image is unchanged.)
+(2026-12-26: in-person tutoring in NYC is back, so the meta row reads "In person in NYC & over Zoom". The card was re-rendered with macOS WebKit because Chrome was not installed, so letter spacing differs very slightly from the Chrome render.)
 It lives outside `public/`, so wrangler does not serve it — verified as a 404.
 The point is that the card stays editable: changing the headline is a text edit and a re-render, not an image-editor round trip.
 
@@ -112,7 +113,7 @@ Re-rendering `og-image.jpg` afterward produced a byte-identical file, so item 1 
 
 **Problem:** `observability` is enabled on the Worker, which gives request-level data, but nothing tracks whether visitors click through to Calendly.
 
-**Why it matters:** The booking funnel drives a $150/hr business and there is currently no visibility into where it leaks.
+**Why it matters:** The booking funnel drives a $90/hr business and there is currently no visibility into where it leaks.
 
 **Fix:** Add the Cloudflare Web Analytics beacon.
 It is free, privacy-friendly, and a single script tag.
@@ -243,6 +244,8 @@ Whether that reads as reinforcement or as repetition is a copy call for Luke, no
 
 
 **Why it matters:** These are the questions a parent needs settled before booking at this price point.
+
+(2026-12-27: the FAQ was added and later removed from the page at Luke's request, so these questions are no longer answered on the site.)
 
 ---
 
@@ -398,6 +401,7 @@ The empty span is gone, so `.hero-meta` now starts flush with the headline, lede
 - `public/index.html:41-127` — a `@graph` with three nodes.
   A combined `LocalBusiness` + `EducationalOrganization` node carrying a Brooklyn/NY address, `areaServed`, `priceRange`, and an `OfferCatalog` for the $150 online service.
   (2026-08-20: in-person tutoring came off the site, so the $250 offer is gone, `priceRange` is now a single number, and the seven `areaServed` neighborhoods — a travel radius, sourced from the rates note that no longer exists — were replaced by the United States. That last one is the piece worth a second look: it trades local-search reach for the online service's actual reach.)
+  (2026-12-26: in-person tutoring is back and the rate is $90 for both formats, so the catalog has an in-person and an online offer at $90, and `areaServed` is New York City plus the United States.)
   A `Person` node for Luke Conley, linked as `founder`.
   A `WebSite` node.
 

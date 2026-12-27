@@ -130,7 +130,7 @@ PROBE = """
   const stops = [
     ['top-hero',    () => 0],
     ['past-hero',   () => top(document.querySelector('.hero-actions')) + 200],
-    ['mid-page',    () => top(document.querySelector('#approach'))],
+    ['mid-page',    () => top(document.querySelector('#testimonials'))],
     ['rates-top',   () => top(document.querySelector('#book'))],
     ['page-bottom', () => document.documentElement.scrollHeight]
   ];
